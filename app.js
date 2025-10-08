@@ -67,8 +67,10 @@ window.addEventListener('scroll', () => {
 
 // Codi que s'executa un cop la pàgina s'ha carregat completament
 window.addEventListener('load', () => {
-    // 1. Inicialitza la llibreria d'animacions (AOS)
-    AOS.init();
+    // 1. Inicialitza la llibreria d'animacions (AOS) si està disponible
+    if (window.AOS) {
+        AOS.init();
+    }
 
     // 2. Lògica per al menú d'hamburguesa en mòbils
     const navToggle = document.querySelector('.nav-toggle');
