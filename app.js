@@ -1,42 +1,34 @@
 // slider images array
 const sliderImgs = ["img1.jpg", "img2.jpg", "img3.jpg", "img4.jpg", "img5.jpg", "img6.jpg"];
-let sliderImage = document.querySelector('.background-image');
-let sliderGrids = [...document.querySelectorAll('.grid-item')];
+const sliderImage = document.querySelector('.background-image');
+const sliderGrids = [...document.querySelectorAll('.grid-item')];
 
-let currentImage = 0;
+if (sliderImage && sliderGrids.length) {
+    let currentImage = 0;
 
-setInterval(() => {
-    changeSliderImage();
-}, 5000);
-
-const changeSliderImage = () => {
-    sliderGrids.map((gridItem, index) => {
-        setTimeout(() => {
-            gridItem.classList.remove('hide');
+    const changeSliderImage = () => {
+        sliderGrids.forEach((gridItem, index) => {
 
             setTimeout(() => {
 
-                if (index == sliderGrids.length - 1) {
-                    if (currentImage >= sliderImgs.length - 1) {
-                        currentImage = 0;
-                    } else {
-                        currentImage++;
+                gridItem.classList.remove('hide');
+
+                setTimeout(() => {
+                    if (index === sliderGrids.length - 1) {
+                        currentImage = currentImage >= sliderImgs.length - 1 ? 0 : currentImage + 1;
+                        sliderImage.src = `img/${sliderImgs[currentImage]}`;
+
+                        sliderGrids.forEach((item, i) => {
+                            setTimeout(() => {
+                                item.classList.add('hide');
+                            }, i * 100);
+                        });
                     }
-
-                    sliderImage.src = `img/${sliderImgs[currentImage]}`;
-
-                    sliderGrids.map((item, i) => {
-                        setTimeout(() => {
-                            item.classList.add('hide')
-                        }, i * 100);
-                    })
-
-                }
-
-            }, 100);
-
-        }, index * 100);
-    })
+                }, 100);
+            }, index * 100);
+        });
+    };
+    setInterval(changeSliderImage, 5000);
 }
 
 // Comportament intel·ligent de la barra de navegació amb el scroll
@@ -77,17 +69,40 @@ window.addEventListener('load', () => {
     const linksContainer = document.querySelector('.links-container');
     const languageSwitcher = document.querySelector('.language-switcher');
 
-    if (navToggle) {
+    if (navToggle && linksContainer) {
         // Comprova si el language switcher existeix abans de clonar-lo
         if (languageSwitcher) {
             const mobileLangSwitcher = languageSwitcher.cloneNode(true);
             mobileLangSwitcher.classList.add('mobile-lang-switcher'); // <-- AFEGEIX AQUESTA LÍNIA
             linksContainer.appendChild(mobileLangSwitcher);
         }
+
+        const closeMobileMenu = () => {
+            linksContainer.classList.remove('active');
+            navToggle.classList.remove('active');
+            navToggle.setAttribute('aria-expanded', 'false');
+        };
         
         navToggle.addEventListener('click', () => {
-            linksContainer.classList.toggle('active');
-            navToggle.classList.toggle('active');
+                        const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+            const nextState = !isExpanded;
+            navToggle.setAttribute('aria-expanded', String(nextState));
+            linksContainer.classList.toggle('active', nextState);
+            navToggle.classList.toggle('active', nextState);
+        });
+
+        linksContainer.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 768) {
+                    closeMobileMenu();
+                }
+            });
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) {
+                closeMobileMenu();
+            }
         });
     }
 

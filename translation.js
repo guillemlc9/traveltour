@@ -32,6 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('language', lang); // Guarda l'idioma seleccionat
         const translations = await loadTranslations(lang);
         translatePage(translations);
+        document.documentElement.setAttribute('lang', lang);
 
         // Actualitza la classe 'active' a TOTS els selectors (l'original i el clonat)
         document.querySelectorAll('.language-switcher').forEach(switcher => {

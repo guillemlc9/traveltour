@@ -3,33 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Coneix l'equip de Moments Singulars i la nostra manera d'entendre el turisme gastronòmic a Catalunya.">
     <title>Qui som - Moments Singulars</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700;800;900&family=Roboto+Slab:wght@100;300;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" />
 </head>
 <body>
-    <nav class="navbar bg">
-        <a href="index.html"><img src="assets/logo.png" class="logo" alt="Logo"></a>
-        
-        <button class="nav-toggle" aria-label="toggle navigation">
-            <span class="hamburger"></span>
-        </button>
-        <ul class="links-container">
-            <li class="link-item"><a href="index.html" data-i18n-key="nav_home">Home</a></li>
-            <li class="link-item"><a href="experiences.html" data-i18n-key="nav_experiences">Experiences</a></li>
-            <li class="link-item"><a href="blog.html" data-i18n-key="nav_blog">Blog</a></li>
-            <li class="link-item"><a href="about-us.html" data-i18n-key="nav_about">About Us</a></li>
-            <li class="link-item"><a href="contact.html" data-i18n-key="nav_contact">Contact</a></li>
-        </ul>
-        <div class="language-switcher">
-            <a href="#" class="lang-link active" data-lang="ca">CA</a>
-            <span class="lang-separator">|</span>
-            <a href="#" class="lang-link" data-lang="es">ES</a>
-             <span class="lang-separator">|</span>
-            <a href="#" class="lang-link" data-lang="en">EN</a>
-        </div>
-    </nav>
+        <!-- nav:start -->
+<nav class="navbar" aria-label="Primary navigation">
+  <a href="index.html" class="logo-link" aria-label="Moments Singulars home">
+    <img src="assets/logo.png" class="logo" alt="Moments Singulars logo" loading="eager" />
+  </a>
+  <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+    <span class="hamburger" aria-hidden="true"></span>
+  </button>
+  <ul class="links-container" role="list">
+    <li class="link-item"><a href="index.html" data-i18n-key="nav_home">Home</a></li>
+    <li class="link-item"><a href="experiences.html" data-i18n-key="nav_experiences">Experiences</a></li>
+    <li class="link-item"><a href="blog.html" data-i18n-key="nav_blog">Blog</a></li>
+    <li class="link-item"><a href="about-us.html" data-i18n-key="nav_about">About Us</a></li>
+    <li class="link-item"><a href="contact.html" data-i18n-key="nav_contact">Contact</a></li>
+  </ul>
+  <div class="language-switcher" role="group" aria-label="Language selector">
+    <a href="#" class="lang-link active" data-lang="ca">CA</a>
+    <span class="lang-separator" aria-hidden="true">|</span>
+    <a href="#" class="lang-link" data-lang="es">ES</a>
+    <span class="lang-separator" aria-hidden="true">|</span>
+    <a href="#" class="lang-link" data-lang="en">EN</a>
+  </div>
+</nav>
+<!-- nav:end -->
 
     <section class="about-us-section">
         <div class="about-us-container">
@@ -42,7 +46,7 @@
                     <p data-i18n-key="about_p2">Acompanyem els nostres clients a descobrir una Catalunya que no es troba en guies ni en xarxes. Dissenyem propostes a mida, col·laborant amb xefs Michelin, espais modernistes, artesans i insiders locals.</p>
                 </div>
                 <div class="about-intro-image">
-                    <img src="img/img_about_intro.jpg" alt="Detall d'un plat gastronòmic">
+                    <img loading="lazy" src="img/img_about_intro.jpg" alt="Detall d'un plat gastronòmic">
                 </div>
             </div>
 
@@ -59,32 +63,32 @@
                 <h2 class="section-title" data-i18n-key="about_values_title">Els nostres valors</h2>
                 <div class="values-grid">
                     <div class="value-card">
-                        <img src="assets/icon_elegancia.png" class="value-icon" alt="Icona d'un ocell">
+                        <img loading="lazy" src="assets/icon_elegancia.png" class="value-icon" alt="Icona d'un ocell">
                         <h3 data-i18n-key="value_elegance_title">Elegància Discreta</h3>
                         <p data-i18n-key="value_elegance_desc">El luxe no crida, es respira.</p>
                     </div>
                     <div class="value-card">
-                        <img src="assets/icon_gastronomia.png" class="value-icon" alt="Icona d'una copa de vi">
+                        <img loading="lazy" src="assets/icon_gastronomia.png" class="value-icon" alt="Icona d'una copa de vi">
                         <h3 data-i18n-key="value_excellence_title">Excel·lència Gastronòmica</h3>
                         <p data-i18n-key="value_excellence_desc">Cuidem cada detall del sabor i del servei.</p>
                     </div>
                     <div class="value-card">
-                        <img src="assets/icon_autenticitat.png" class="value-icon" alt="Icona d'una brúixola">
+                        <img loading="lazy" src="assets/icon_autenticitat.png" class="value-icon" alt="Icona d'una brúixola">
                         <h3 data-i18n-key="value_authenticity_title">Autenticitat Local</h3>
                         <p data-i18n-key="value_authenticity_desc">Ens movem amb arrels, no amb mapes.</p>
                     </div>
                     <div class="value-card">
-                        <img src="assets/icon_ritme.png" class="value-icon" alt="Icona d'un rellotge de sorra">
+                        <img loading="lazy" src="assets/icon_ritme.png" class="value-icon" alt="Icona d'un rellotge de sorra">
                         <h3 data-i18n-key="value_pace_title">Ritme Pausat</h3>
                         <p data-i18n-key="value_pace_desc">Experiències que es viuen sense pressa.</p>
                     </div>
                     <div class="value-card">
-                        <img src="assets/icon_personalitzacio.png" class="value-icon" alt="Icona d'una diana">
+                        <img loading="lazy" src="assets/icon_personalitzacio.png" class="value-icon" alt="Icona d'una diana">
                         <h3 data-i18n-key="value_customization_title">Personalització Absoluta</h3>
                         <p data-i18n-key="value_customization_desc">Cap proposta és igual: l'important ets tu.</p>
                     </div>
                     <div class="value-card">
-                        <img src="assets/icon_collaboracio.png" class="value-icon" alt="Icona de mans encaixant">
+                        <img loading="lazy" src="assets/icon_collaboracio.png" class="value-icon" alt="Icona de mans encaixant">
                         <h3 data-i18n-key="value_collaboration_title">Col·laboració amb talent local</h3>
                         <p data-i18n-key="value_collaboration_desc">Confiança amb professionals que estimen la seva terra.</p>
                     </div>
@@ -99,7 +103,7 @@
     </section>
 
     <footer class="footer">
-        <img src="assets/logo.png" class="footer-logo" alt="">
+        <img loading="lazy" src="assets/logo.png" class="footer-logo" alt="">
         <div class="footer-text">
             <p data-i18n-key="footer_slogan">Travel the catalan country</p>
             <p><span data-i18n-key="footer_email">Email</span> - support@travel.com</p>
